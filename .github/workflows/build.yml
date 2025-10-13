@@ -1,0 +1,54 @@
+name: Build XenoRAT
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup NuGet
+        uses: nuget/setup-nuget@v2
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore "xeno rat server\xeno rat server.sln"
+
+      - name: Build solution
+        run: msbuild "xeno rat server\xeno rat server.sln" /p:Configuration=Release /p:Platform=x64 /p:AllowUnsafeBlocks=true /p:DebugType=None /p:DebugSymbols=false /p:OutputPath="$env:USERPROFILE\Downloads\XenoRAT-v1.8.7"
+
+      - name: Organize build artifacts
+        shell: powershell
+        run: |
+          Set-Location "$env:USERPROFILE\Downloads\XenoRAT-v1.8.7"
+          New-Item -Path ".\Plugins" -ItemType Directory -Force | Out-Null
+          Get-ChildItem -Path . -Filter "*.dll" -File | Move-Item -Destination "./Plugins" -Force
+          New-Item -Path ".\stub" -ItemType Directory -Force | Out-Null
+          Move-Item -Path "xeno rat client.exe" -Destination "./stub" -Force
+          Remove-Item -Path "*.xml","*.config" -Force
+          Compress-Archive -Path "./" -DestinationPath "XenoRAT-v1.8.7.zip"
+
+      - name: Delete existing tag and release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete 1.8.7 --yes || (
+            echo "No release found for tag 1.8.7"
+            exit /b 0
+          )
+        shell: cmd
+
+      - name: Create new release
+        run: |
+          gh release create 1.8.7 "$env:USERPROFILE\Downloads\XenoRAT-v1.8.7\XenoRAT-v1.8.7.zip" --title "XenoRAT-v1.8.7" --notes "Release 1.8.7 for XenoRAT"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
