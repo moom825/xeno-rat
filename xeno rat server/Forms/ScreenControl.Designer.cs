@@ -9,9 +9,13 @@ namespace xeno_rat_server.Forms
         private System.ComponentModel.IContainer components = null;
 
         /// <summary>
-        /// Clean up any resources being used.
+        /// Releases the unmanaged resources used by the component and optionally releases the managed resources.
         /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        /// <param name="disposing">true to release both managed and unmanaged resources; false to release only unmanaged resources.</param>
+        /// <remarks>
+        /// This method releases the unmanaged resources used by the component and optionally releases the managed resources.
+        /// If <paramref name="disposing"/> is true, this method disposes of the managed resources.
+        /// </remarks>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -21,11 +25,8 @@ namespace xeno_rat_server.Forms
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
         /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
+        /// Initializes the components of the form including picture box, combo boxes, buttons, labels, and checkbox.
         /// </summary>
         private void InitializeComponent()
         {
@@ -96,6 +97,7 @@ namespace xeno_rat_server.Forms
             // button2
             // 
             this.button2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button2.Enabled = false;
             this.button2.Location = new System.Drawing.Point(12, 607);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(75, 23);
@@ -153,6 +155,7 @@ namespace xeno_rat_server.Forms
             this.KeyPreview = true;
             this.Name = "ScreenControl";
             this.Text = "ScreenControl";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ScreenControl_FormClosing);
             this.Load += new System.EventHandler(this.ScreenControl_Load);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.ScreenControl_KeyDown);
             this.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.ScreenControl_KeyPress);
@@ -163,7 +166,6 @@ namespace xeno_rat_server.Forms
 
         }
 
-        #endregion
 
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.ComboBox comboBox1;
